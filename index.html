@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="https://anton-rowart.github.io/motion-head/style.css" />
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Document</title>
+	</head>
+	<body>
+		<div class="circle" id="circle"></div>
+
+		<header id="header">
+			<div class="nav">
+				<ul class="list">
+					<li>Home</li>
+					<li>About us</li>
+					<li>How it works</li>
+					<li>Prices</li>
+					<li>Contacts</li>
+				</ul>
+			</div>
+		</header>
+
+		<section id="section">
+			<div class="video">
+				<video src="/back.mp4" autoplay loop muted></video>
+			</div>
+
+			<img class="front_image" src="/front.png" alt="" />
+
+			<div class="head">Are you ready to be a King?</div>
+		</section>
+
+		<div></div>
+
+		<svg xmlns="https://www.w3.org/2000/svg" width="0" height="0" style="display: none">
+			<defs>
+				<filter id="displacementFilter">
+					<feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2" seed="92" result="noise" />
+
+					<feGaussianBlur in="noise" stdDeviation="2" result="blurEffect" />
+
+					<feDisplacementMap in="SourceGraphic" in2="blurEffect" scale="100" xChannelSelector="R" yChannelSelector="G" />
+				</filter>
+			</defs>
+		</svg>
+	</body>
+</html>
+
+<style>
+	* {
+		padding: 0;
+		margin: 0;
+		box-sizing: border-box;
+	}
+
+	body {
+		width: 100%;
+		height: 100vh;
+		overflow: hidden;
+		font-family: "Playfair Display", serif;
+		font-optical-sizing: auto;
+		font-weight: 400;
+		font-style: normal;
+		background-color: #000;
+	}
+
+	section {
+		position: relative;
+		width: 100%;
+		height: 100vh;
+		display: flex;
+		flex-direction: column;
+		justify-content: start;
+		align-items: center;
+		cursor: none;
+	}
+
+	header {
+		position: absolute;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		margin-top: 20px;
+		height: 70px;
+		z-index: 9999;
+		padding: 0 50px;
+		top: -100%;
+		animation: header 2s ease-in-out forwards 3s;
+
+		& .nav {
+			background-color: #ffa55100;
+			backdrop-filter: blur(2px) saturate(1) url(#displacementFilter);
+			box-shadow: inset 0px 0px 20px 1px #ffe16a20;
+			max-width: fit-content;
+			border-radius: 100px;
+			height: 70px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: max-content;
+			padding: 0 100px;
+		}
+	}
+
+	@keyframes header {
+		from {
+			top: -100%;
+		}
+		80% {
+			top: 2%;
+		}
+		to {
+			top: 0%;
+		}
+	}
+
+	ul {
+		display: flex;
+		gap: 60px;
+		list-style: none;
+
+		& li {
+			font-size: 22px;
+			color: #ffd8b7;
+			cursor: pointer;
+			transition: all 0.3s ease-in-out;
+
+			&:hover {
+				color: #db5800;
+				transition: all 0.3s ease-in-out;
+			}
+		}
+	}
+
+	.circle {
+		position: absolute;
+		z-index: 999;
+		top: 0;
+		pointer-events: none;
+		width: 200px;
+		height: auto;
+		aspect-ratio: 1/1;
+		border-radius: 100%;
+		box-shadow: inset 0px 0px 20px 1px #ffe16a20;
+		transition: width 0.4s ease-in-out;
+		opacity: 0;
+		animation: circle 2s ease-in-out forwards 3.5s;
+		backdrop-filter: blur(2px) saturate(1) url(#displacementFilter);
+		-webkit-backdrop-filter: blur(8px) saturate(1);
+		background-color: #ffa55110;
+
+		&.menu {
+			width: 1px;
+			transition: width 0.4s ease-in-out;
+		}
+	}
+
+	@keyframes circle {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	.head {
+		font-size: 100px;
+		font-weight: bold;
+		line-height: 170px;
+		background: linear-gradient(to bottom right, #db5800 40%, #ded13e 100%);
+		background-clip: text;
+		color: transparent;
+		z-index: 9;
+		margin-top: 9.8vw;
+		opacity: 0;
+		animation: text 1s ease-in-out forwards 2.5s;
+	}
+
+	@keyframes text {
+		from {
+			opacity: 0;
+		}
+
+		to {
+			opacity: 1;
+		}
+	}
+
+	.video {
+		width: 100%;
+		height: 100%;
+		display: block;
+		position: absolute;
+		z-index: -1;
+
+		& video {
+			width: 100%;
+			height: auto;
+			object-fit: cover;
+			object-position: 30px 10px;
+			transform: scale(1.04);
+			opacity: 0;
+			animation: video 2s ease-in-out forwards 0.5s;
+		}
+	}
+
+	@keyframes video {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	.front_image {
+		display: block;
+		position: absolute;
+		width: 100%;
+		height: auto;
+		object-fit: cover;
+		object-position: 30px 10px;
+		transform: scale(1.04);
+		z-index: 10;
+		filter: brightness(0);
+		animation: front 1s ease-in-out forwards 2.2s;
+	}
+
+	@keyframes front {
+		from {
+			filter: brightness(0);
+		}
+
+		to {
+			filter: brightness(0.9);
+		}
+	}
+</style>
+
+<script>
+	const circle = document.getElementById("circle");
+	const section = document.getElementById("section");
+	const header = document.getElementById("header");
+
+	section.addEventListener("mousemove", (e) => {
+		const rect = section.getBoundingClientRect();
+
+		const x = e.clientX - rect.left;
+		const y = e.clientY - rect.top;
+
+		const offsetX = circle.offsetWidth / 2;
+		const offsetY = circle.offsetHeight / 2;
+
+		circle.style.transform = `translate(${x - offsetX}px, ${y - offsetY}px)`;
+	});
+
+	header.addEventListener("mousemove", (e) => {
+		circle.classList.add("menu");
+	});
+
+	header.addEventListener("mouseleave", (e) => {
+		circle.classList.remove("menu");
+	});
+</script>
