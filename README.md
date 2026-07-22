@@ -1,2 +1,2 @@
-# liquid-glass
-Liquid glass in web
+# glass-effect
+Glass effect in web
